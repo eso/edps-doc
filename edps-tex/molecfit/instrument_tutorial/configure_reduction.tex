@@ -17,24 +17,25 @@ available at the moment, therefore this option is not supported.
 \label{sec:adjust_recipe_parameters}
 
 Recipe parameters can be configured per dataset from the configuration
-editor (Section \ref{sec:configuration_editor}. If no action is taken,
+editor (Section \ref{sec:configuration_editor}). If this is not done,
 default recipe parameters (either recipe defaults or automatically set
 by the workflow depending on the type of input data) are
-used. Defaults can be changed before starting the reduction, or
+used. Recipe parameters can be changed before starting the reduction, or
 after (in this case, a new configuration is created).
 
 In the case of \pipename\ the fit step carried on by the task {\bf
-  atmospheric\_model} takes a lot of time: adjusting recipe parametes
-{\it after} each recipe execution is indeed inefficient.
+  atmospheric\_model} takes a lot of time: adjusting recipe parameters
+{\it after} each execution is indeed inefficient.
 
 The \pipename\ EDPS workflow offers the possibility to inspect the
 recipe parameters {\it before} fitting the reference spectrum. This is
-particularly relevant for those parameters that can be assessed after
-a visual inspection of the spectrum to fit (e.g., wavelength range to
+particularly relevant for those parameters that can be assessed only after
+a proper visual inspection of the spectrum to fit (e.g., wavelength range to
 consider, molecules to include in the fit, degree of the polynomial
 continuum).
 
-To do so, follow this procedure:
+To do so, follow this procedure {\it before} starting the reduction
+of a dataset:
 
 \begin{itemize}
 
@@ -42,7 +43,7 @@ To do so, follow this procedure:
   \ref{sec:configuration_editor}) for the desired
   dataset/configuration in the Reduction Queue and set the workflow
   parameter {\bf set\_parameters\_only} has to be set to {\bf true} {\it
-    before starting the reduction}. This can be done also from the Raw
+    before starting the reduction}. Eventually, this can be done also from the Raw
   Data tab {\it before} creating the datasets.
 
 \item Select the datasets (those with {\bf
@@ -57,7 +58,8 @@ To do so, follow this procedure:
     skip\_execution}.
 
 \item Open the configuration editor (Section
-  \ref{sec:configuration_editor}), select the task {\bf
+  \ref{sec:configuration_editor}) for the dataset you would like to configure the fitting parameters.
+  Select the task {\bf
     parameter\_configuration} and edit the parameters according to the
   needs. Visual inspection of the data might help in deciding the
   most appropriate values. To visually inspect the data, press on
@@ -66,10 +68,16 @@ To do so, follow this procedure:
 
 
 \item Once the new parameter are set, save the new configuration. The
-  reduction of the new configuration can be started. Once the
-  parameters have been optimized, save a new configuration with {\bf
-    set\_parameters\_only = 'false'} and start the reduction.  The
-  following tasks will now perform the fit, compute the atmospheric
+  reduction of the new configuration can be started. This still does not start the real fitting, but allows the user
+  to inspect again the edited parameters for the task {\bf
+    parameter\_configuration} via the configuration editor.
+
+\item  Once happy with the edited recipe parameters, then one can start the real fit.
+       Open the configuration editor for the configuration that contains the edited recipe parameters.
+       Set the workflow parameter {\bf
+    set\_parameters\_only = 'false'}, save the configuration (eventually, copy the configuration
+    to other datasets)and start the reduction. The workflow now
+ performs the fit using customized parameters, compute the atmospheric
   transmission, and correct the science spectrum with the correct
   recipes.
 

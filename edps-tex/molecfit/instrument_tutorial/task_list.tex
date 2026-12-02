@@ -1,26 +1,25 @@
 \section{List of workflow tasks}
 
 This is the list of all the tasks and associated recipes in the
-\instname\ workflow.  Only some of them are needed for scientific
-reduction, they are indicated by the flag "yes" (triggered by default)
-or "optional" (triggered only if requested by a workflow
-parameter). Other tasks are not used for scientific reduction (they
-are indicated by the flag "no"), they are mainly used for instrument
-monitoring and they can be executed only by specifying them as
-target. Note that, when a task is specified as target, all the tasks
-that generate the calibrations needed for it are automatically
-executed.
+\instname\ workflow.  Note that the prefix {\tt
+  parameters\_configuration\_} indicates a family of tasks (e.g., {\tt parameters\_configuration\_visir}), each of
+them associated to an instrument/configuration. The user has access
+only to those tasks for which valid data are present among the inputs
+(e.g., the task {\tt parameters\_configuration\_espresso} is visible
+only if ESPRESSO data are among the inputs.
 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\begin{tabular}{|l|l|c|p{7cm}|}
+\begin{tabular}{|l|l|p{8cm}|}
 \hline
-\textbf{TASK} & \textbf{RECIPE} & \textbf{Used in science reduction} & \textbf{Notes} \\
+\textbf{TASK}                       & \textbf{RECIPE}             &  \textbf{Notes} \\
 \hline 
-task1                              & recipe1             & yes      & comment 1.       \\
-task2                              & recipe2             & no       & comment 2.          \\
-task3                              & recipe3             & optional & comment 3.         \\
+    {\tt atmospheric\_transmission}     & {\tt molecfit\_calctrans}& It constructs the atmospheric transmission over the full wavelength range of the spectrum to correct.\\
+{\tt atmospheric\_model}            & {\tt molecfit\_model}       & It derives the atmospheric model parameters fitting the refernce spectrum.\\
+{\tt parameters\_configuration\_}   & none                        & It sets the recipe parameters to be used in the fit by {\tt atmospheric\_model}. Parameters are automatically set for each instrument/configuration.\\
+{\tt reference\_spectrum}           & none                        & It selects the reference spectrum to fit depending on the input data and user preferences.\\
+{\tt telluric\_correction}         & {\tt molecfit\_correct}      & It corrects the input spectrum for telluric absorptions.\\
 \hline
 \end{tabular}
 \caption{\instname\ pipeline tasks overview}
